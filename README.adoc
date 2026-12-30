@@ -71,7 +71,7 @@ favour of the Hyperpolymath RSR Standard: Idris2 ABI + Zig FFI + C ABI,
 so the same surface can be consumed from AffineScript, Rust, Idris2,
 and any other estate language.
 
-See link:ABI-FFI-README.md[ABI-FFI-README.md] for the RSR pattern.
+See link:ABI-FFI-README.adoc[ABI-FFI-README.adoc] for the RSR pattern.
 
 == Architecture
 
@@ -99,8 +99,8 @@ See link:ABI-FFI-README.md[ABI-FFI-README.md] for the RSR pattern.
 │  - export fn hpm_crypto_hmac_sha256_verify  │
 │  - export fn hpm_crypto_base64url_encode    │
 │  - export fn hpm_crypto_base64url_decode    │
-│  - export fn hpm_crypto_rs256_sign     (TODO)│
-│  - export fn hpm_crypto_rs256_verify   (TODO)│
+│  - export fn hpm_crypto_rs256_sign          │
+│  - export fn hpm_crypto_rs256_verify        │
 └─────────────────┬───────────────────────────┘
                   │
                   │ compiles to
@@ -122,8 +122,8 @@ cd ffi/zig
 zig build           # builds libhpm_crypto.so + .a
 zig build test      # runs Zig-side test suite
 
-# Idris2 ABI module (consumes the .so above)
-cd src
+# Idris2 ABI module (the .ipkg is at the repository root)
+cd ../..
 idris2 --build hpm-crypto-rsr.ipkg
 ----
 
@@ -142,8 +142,10 @@ extern fn hpm_crypto_hmac_sha256_verify(
 ) -> Int;
 ----
 
-See `examples/affinescript-consumer.affine` (TODO) for the canonical
-binding pattern.
+The full C surface is declared in
+link:generated/abi/hpm_crypto.h[`generated/abi/hpm_crypto.h`]
+(five exports: HMAC-SHA256 verify, base64url encode/decode, RS256
+sign/verify). There is no `examples/` consumer yet.
 
 == Licence
 
